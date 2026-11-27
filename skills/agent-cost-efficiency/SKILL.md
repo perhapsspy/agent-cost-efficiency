@@ -29,6 +29,8 @@ Use prior results to choose the next bounded execution or observation, grounded 
 
 Observe at completion, on a new signal, or when the next decision needs fresh evidence. If a decision has a deadline, check in time even without a completion signal. Use a cursor or delta when the tool provides one. Otherwise, limit the read to the relevant scope and the next decision. Reuse still-valid evidence.
 
+Before narrowing a read, compare its relevant results with the baseline on known changes and after session resumption. Keep the original scope until the same relevant items are found.
+
 Keep one owner for routine status collection, normally the current executor. Preserve independent QA and required reporting, including user-requested updates. Updates do not transfer execution ownership. Surface completion, unresolved blockers, and changes requiring a decision about scope, acceptance, authority, or risk.
 
 ## Comparing Work Cost
