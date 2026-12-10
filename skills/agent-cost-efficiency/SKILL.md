@@ -80,12 +80,11 @@ Prompt with scope, write boundary, done condition, validation, and expected comp
 
 ## Browser And UI Loops
 
-Before repeated visual or browser verification, write down the states to check.
+Before a browser verification loop, name the states, required evidence, and a budget for the whole loop, not just each call.
 
-- Prefer one screenshot or browser pass per named state.
-- If a check fails, inspect the smallest owner: console error, DOM state, route data, or focused component.
-- Keep images, base64 screenshots, full body text, and DOM dumps out of the main thread unless that artifact itself affects the next decision.
-- Stop once the named states are verified or a concrete blocker is isolated.
+- Verify loading, selection, and errors with targeted state reads. Use a screenshot when layout, legibility, or another visual criterion needs it.
+- Keep one usable visual result per state. Before recapturing, name the relevant change (such as build or viewport) or the unresolved visual question. If neither can change the next decision, stop or inspect the smallest failing component.
+- Return only the evidence needed for the current decision. When the budget is reached, narrow the check or stop with the remaining criterion named; extend it only for required verification.
 
 ## Always-Read Surfaces
 

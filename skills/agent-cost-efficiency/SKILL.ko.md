@@ -77,12 +77,11 @@ scope, write boundary, done condition, validation과 기대하는 compact output
 
 ## 브라우저와 UI 루프
 
-반복 시각 검증 전에 확인할 상태를 먼저 적는다.
+브라우저 검수를 반복하기 전에 확인할 상태와 근거를 정하고, 호출별이 아닌 검수 전체에 예산을 둔다.
 
-- 상태 하나당 screenshot/browser pass 하나를 기본으로 한다.
-- 실패하면 console error, DOM state, route data, focused component처럼 가장 작은 owner를 본다.
-- 다음 결정에 영향을 주지 않는 image, base64 screenshot, full body text, DOM dump는 main thread로 들고 오지 않는다.
-- 지정한 상태가 검증되거나 구체적 blocker가 분리되면 멈춘다.
+- 로딩·선택·오류는 해당 상태값만 읽어서 확인한다. 배치·가독성 등 시각 기준을 판정할 때 화면을 찍는다.
+- 상태별로 쓸 수 있는 화면 하나를 남긴다. 다시 찍기 전에 관련 변경(빌드·뷰포트 등)이나 아직 판정하지 못한 시각 기준을 밝힌다. 다음 판단이 달라지지 않으면 멈추거나 실패한 부분만 본다.
+- 지금 판단에 필요한 근거만 가져온다. 예산에 닿으면 범위를 좁히거나 남은 기준을 명시하고 멈춘다. 필수 검증에 필요한 경우에만 연장한다.
 
 ## Always-Read Surface
 
