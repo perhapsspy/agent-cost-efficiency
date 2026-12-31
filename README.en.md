@@ -12,7 +12,7 @@ npx skills add perhapsspy/agent-cost-efficiency
 
 Or copy `skills/agent-cost-efficiency` into your agent's skill directory.
 
-Request work normally; the skill participates when there is clear excess-cost risk. You can also ask for it directly:
+Request work normally; the skill participates from the start of nontrivial multi-step tool-using tasks. You can also ask for it directly:
 
 ```text
 Use the agent-cost-efficiency skill to reduce reading, output, and retry cost in this long investigation while completing the required verification.
@@ -27,7 +27,7 @@ Use the agent-cost-efficiency skill to reduce reading, output, and retry cost in
 - A long task changes phase and needs resumable state.
 - Always-read instructions or always-available tools and skills are expanding and need a recurring-cost check.
 
-Handle small edits, direct answers, and routine test runs through the existing workflow.
+Handle standalone replies and a single straightforward action through the existing workflow.
 
 ## More
 
